@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catatan Dev - Tailwind, Laravel, Laravel-React</title>
+  <title>Catatan Dev - Tailwind, Laravel, Laravel-React, Interview</title>
   <!-- Bootstrap 5 CSS (hanya untuk styling) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -196,26 +196,51 @@
         }
       
         .nav-buttons {
-            flex-direction: row;  /* TETAP HORIZONTAL */
-            justify-content: space-between;  /* KIRI DAN KANAN */
+            flex-direction: row;
+            justify-content: space-between;
         }
         
         .nav-btn {
-            width: auto;  /* LEBAR OTOMATIS, TIDAK FULL */
-            flex: 0 1 auto;  /* FLEX ITEM TIDAK MELEBAR */
+            width: auto;
+            flex: 0 1 auto;
         }
-        }
+    }
+
+    /* Styling untuk konten interview (tanpa code block) */
+    .interview-item {
+      margin-bottom: 25px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 15px;
+    }
+    
+    .interview-question {
+      color: #ffd700;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    
+    .interview-answer {
+      color: #e0e0e0;
+      padding-left: 20px;
+      margin-bottom: 5px;
+    }
+    
+    .interview-answer p {
+      margin-bottom: 5px;
+    }
   </style>
 </head>
 <body>
   <div class="container-custom">
     <h1 class="display-5 mb-4 fw-bold text-primary">📚 Don't forget your goals!!🔥🔥</h1>
     
-    <!-- Tab Navigation Manual -->
+    <!-- Tab Navigation Manual (4 tabs) -->
     <ul class="tab-nav">
       <li><button id="tab-tailwind" class="active">Tailwind</button></li>
       <li><button id="tab-laravel">Laravel</button></li>
       <li><button id="tab-laravel-react">Laravel-React</button></li>
+      <li><button id="tab-interview">Interview</button></li> <!-- TAB BARU -->
     </ul>
     
     <!-- Slide Container -->
@@ -1225,6 +1250,280 @@ createRoot(document.getElementById('app')).render(&lt;App /&gt;);</code></pre>
         <pre><code class="language-bash">npm run dev
 php artisan serve</code></pre>
       `},
+      
+      // ===== INTERVIEW (30 slide - PERTANYAAN LENGKAP) =====
+      { topic: 'interview', title: '1. Perkenalan Diri', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Baik terimakasih atas kesempatannya</p>
+            <p>Perkenalkan [nama]</p>
+            <p>Lulusan prodi .... Univ ....</p>
+            <p>Passion saya ada di bidang programming di mana hal tersebut telah saya tekuni sejak duduk di bangku SMA</p>
+            <p>Semasa kuliah, saya memiliki pengalaman dalam merancang web ketika magang dan KKN</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '2. Ceritain diri kamu yang tidak ada di CV', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Selain menjadi seorang yang menekuni bidang programming, saya juga memiliki minat di dunia anime dan game di mana hal tersebut saya tuangkan melalui konten tiktok dan youtube yang saya miliki, dan yah alhamdulillah hasilnya positif. Jadi bisa dibilang potensi saya gak terbatas di programming aja, tapi juga bisa di editing sederhana dan content writer.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '3. Setelah lulus, ngapain aja?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Cari kerja</p>
+            <p>Ningkatin skill lewat course online</p>
+            <p>Aktif membuat project pribadi</p>
+            <p>Kegiatan positif lain (ngebuat konten)</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '4. Pengalaman kerja?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Sejauh ini baru magang,</p>
+            <p>Saya pernah magang di....</p>
+            <p>Pada tempat tersebut saya memberikan kontribusi berupa pembuatan... dan perancangan.....</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '5. Apa yang kamu tau soal perusahaan ini dan posisi', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>• Saya juga sempat nyari tau sedikit, jadi perusahaan PT Duta Meta Graha ini berfokus pada pengelolaan sistem digital pada bidang industri maritim dan logistik.</p>
+            <p>• Dari yang saya pahami, bisa dibilang perusahaan ini turut berkontribusi dalam mendukung operasi maritim, pelabuhan, dan logistik lewat sistem web yang dibangun, contoh yang saya tau itu ada atmi, apbm, e-tally.</p>
+            <p>• System analyst -> jembatan penerjemah antara permintaan user dengan sistem</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '6. Komponen SDLC ada apa aja?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Planning, Analysis, Design, Implementation, Testing and Integration, Maintenance</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '7. Kenapa pengen kerja di sini?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>• Alasan realistis (cari nafkah, ringankan beban orang tua, cari pengalaman)</p>
+            <p>• Alasan intinya adalah karna perusahaan ini memiliki bidang web development di mana hal tersebut relevan dengan latar yang saya miliki</p>
+            <p>• Disisi lain saya juga ingin memberikan manfaat kepada diri sendiri melalui hal yang telah saya pelajari serta memberikan kontribusi pada tempat saya berpijak saat ini.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '8. Kontribusi apa yang bisa kamu kasih?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Saya pribadi orangnya cukup lihai dalam me-manajemen tugas, misal nih ada kasus kerjaan/bug numpuk dan berantakan, itu biasanya saya bikin list dulu dimulai dari yang termudah dan prioritas, kemudian saya selesaikan satu persatu, nah dari sini bisa disimpulkan bahwa saya bisa berkontribusi dari sisi efisiensi dalam kerjasama tim, selain itu untuk tuntutan deadline, selama masih ada dalam jangkauan kemampuan saya, biasanya akan saya selesaikan tepat waktu. Bisa disimpulkan, saya dapat memberikan kontribusi dari efisiensi dan efektivitas.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '9. Ada kenalan kerja di sini?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Alhamdulillah ada, jadi beliau ini adalah teman saya semasa kuliah dulu, dan beliau juga yang ngasih rekomendasi tempat kerja ini,tapi sebelum apply, saya juga sempat nyari tau sedikit tentang perusahaan ini dan memang saya melihat bahwa posisi yang dibutuhkan perusahaan ini cukup relevan dengan skill yang saya miliki, makanya saya memutuskan untuk apply ke perusahaan ini</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '10. Kelebihan dan Kekurangan', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Mulai dari kekurangan</p>
+            <p>Kurang di komunikasi tapi itu gak selamanya</p>
+            <p>Karna hal tersebut saya tutupi dengan kelebihan saya, yaitu adaptasi</p>
+            <p>Baik itu secara sosial maupun softskill</p>
+            <p>Artinya ketika kedepannya ada framework baru, saya selalu siap beradaptasi cepat untuk mempelajari hal baru tersebut.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '11. Kamu ada ngelamar di perusahaan lain?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Ada, tapi perusahaan ini jadi prioritas saya karena saya merasa cocok dengan bidang yang ditawarkan. Jadi kalau misal ada 2 opsi, saya akan lebih memprioritaskan di sini.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '12. Apa motivasi kerja kamu?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Meningkatkan skill melalui lingkungan yang mendukung</p>
+            <p>Meringankan beban orang tua</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '13. Gimana cara kamu menghadapi tekanan kerja?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Tidak tau apakah ini positif/negatif</p>
+            <p>Merenung, fokus, tetap tenang</p>
+            <p>Bangkit dan bikin skala prioritas</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '14. Apakah kamu bisa bekerja di bawah tekanan?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Bisa, selama tekanan itu jelas tujuannya, dan saya juga akan belajar untuk membuat list prioritas agar tekanan tersebut tidak menjadi hambatan kedepannya.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '15. Kalo ada revisi/kerjaan dadakan dari atasan, bagaimana sikap kamu?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Tentukan mana yang lebih urgen dulu</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '16. Lingkungan kerja yang disukai?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Lingkungan yang santai dan tidak kaku, baik itu sesama staff maupun staff dengan atasan</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '17. Gimana cara kamu menerima kritik dan feedback dari rekan kerja?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Anggap kritik itu sebagai cara untuk berkembang</p>
+            <p>Catat kritik tersebut</p>
+            <p>Jadikan motivasi dan evaluasi di kemudian hari.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '18. Pemimpin/Pengikut', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Yang penting adalah efektivitas dalam pekerjaan tim, saya pribadi bersedia ditempatkan sebagai pengikut atau pemimpin.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '19. Mau kerja di luar kota?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Prioritas utama bekerja di sini atau sekitarnya</p>
+            <p>Tapi kalau di luar kota harapannya ada semacam fasilitas atau tunjangan yang mendukung</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '20. Rencana 5 tahun kedepan', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>• Bisa terus berkembang dan berkontribusi buat tim serta menempati posisi yang lebih senior atau memimpin sebuah tim.</p>
+            <p>• Melamar di tempat lain dan berkembang di tempat lain guna meningkatkan karir, atau memaksimalkan konten yang saya miliki saat ini.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '21. Apa pencapaian dan kegagalan terbesar', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>• Bisa keterima kerja di sini adalah pencapaian terbesar bagi saya</p>
+            <p>• Wisuda kemarin</p>
+            <p>• Kegagalan terbesar itu pas jaman covid</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '22. Deskripsi diri dalam 1 kata', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Adaptif</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '23. 3 Benda terdampar', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Pisau, korek, camp</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '24. Ada berapa mobil merah yg kmu liat pas ke kantor', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Kalau jarak rumah -> kantor 2KM dan saya melihat 3 mobil disetiap KM nya, maka saya telah melihat 6 mobil sepanjang perjalanan.</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '25. Keluarga/Pekerjaan', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Keduanya sama-sama penting</p>
+            <p>Menentukan skala prioritas</p>
+            <p>Menyerahkan kepada kerabat</p>
+            <p>Pulang ke keluarga dengan catatan tetap bertanggung jawab pada kerjaan</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '26. Harapan gaji', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>2.8-3.0</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '27. Apa yang akan kamu lakukan jika kamu diterima bekerja di sini?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>• Bersyukur atas kesempatan yang diberikan</p>
+            <p>• Belajar adaptasi untuk memahami jobdesk</p>
+            <p>• Evaluasi terkait kekurangan untuk dijadikan motivasi berkembang di kemudian hari</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '28. Kalo gak diterima?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>• Kalau perusahaan tidak bisa menerima, yg pasti saya akan merasa sedih, namun saya juga menghargai keputusan perusahaan mengingat setiap recruitment pasti memiliki standarnya masing²</p>
+            <p>• Di sisi lain, saya juga akan melakukan evaluasi kepada diri saya sendiri, misalkan kurang di komunikasi, ya saya akan coba berlatih lebih banyak lagi, tapi apabila dilain waktu saya mendapatkan kesempatan kedua untuk interview di perusahaan ini lagi, saya pribadi sangat bersedia</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '29. Kapan bisa bergabung', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Secepat mungkin, saya akan merasa sangat bersyukur apabila saya bisa diterima kerja di perusahaan ini</p>
+          </div>
+        </div>
+      `},
+      { topic: 'interview', title: '30. Ada pertanyaan?', content: `
+        <div class="interview-item">
+          <div class="interview-question"></div>
+          <div class="interview-answer">
+            <p>Apakah skill komunikasi benar2 diperlukan dalam dunia kerja</p>
+          </div>
+        </div>
+      `},
     ];
 
     // ==================== STATE ====================
@@ -1235,7 +1534,8 @@ php artisan serve</code></pre>
     const topicSlides = {
       tailwind: slidesData.filter(s => s.topic === 'tailwind'),
       laravel: slidesData.filter(s => s.topic === 'laravel'),
-      'laravel-react': slidesData.filter(s => s.topic === 'laravel-react')
+      'laravel-react': slidesData.filter(s => s.topic === 'laravel-react'),
+      'interview': slidesData.filter(s => s.topic === 'interview')
     };
 
     // ==================== DOM ELEMENTS ====================
@@ -1248,6 +1548,7 @@ php artisan serve</code></pre>
     const tabTailwind = document.getElementById('tab-tailwind');
     const tabLaravel = document.getElementById('tab-laravel');
     const tabLaravelReact = document.getElementById('tab-laravel-react');
+    const tabInterview = document.getElementById('tab-interview'); // TAB BARU
 
     // ==================== FUNCTIONS ====================
     function renderSlide() {
@@ -1263,7 +1564,7 @@ php artisan serve</code></pre>
       prevBtn.disabled = currentIndex === 0;
       nextBtn.disabled = currentIndex === slides.length - 1;
       
-      // Highlight kode
+      // Highlight kode (hanya jika ada elemen <pre><code>)
       Prism.highlightAll();
     }
 
@@ -1275,10 +1576,12 @@ php artisan serve</code></pre>
       tabTailwind.classList.remove('active');
       tabLaravel.classList.remove('active');
       tabLaravelReact.classList.remove('active');
+      tabInterview.classList.remove('active'); // TAB BARU
       
       if (topic === 'tailwind') tabTailwind.classList.add('active');
       else if (topic === 'laravel') tabLaravel.classList.add('active');
       else if (topic === 'laravel-react') tabLaravelReact.classList.add('active');
+      else if (topic === 'interview') tabInterview.classList.add('active'); // TAB BARU
       
       renderSlide();
     }
@@ -1302,6 +1605,7 @@ php artisan serve</code></pre>
     tabTailwind.addEventListener('click', () => switchTopic('tailwind'));
     tabLaravel.addEventListener('click', () => switchTopic('laravel'));
     tabLaravelReact.addEventListener('click', () => switchTopic('laravel-react'));
+    tabInterview.addEventListener('click', () => switchTopic('interview')); // TAB BARU
     
     prevBtn.addEventListener('click', prevSlide);
     nextBtn.addEventListener('click', nextSlide);
