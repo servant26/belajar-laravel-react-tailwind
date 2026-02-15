@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catatan Dev - Tailwind, Laravel, Laravel-React</title>
+  <!-- Bootstrap 5 CSS (hanya untuk styling) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- PrismJS untuk syntax highlighting -->
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #f8f9fa;
+      padding: 20px 0;
+    }
+    
+    .container-custom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    /* Tab styling */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+      border-bottom: 2px solid #dee2e6;
+    }
+    
+    .tab-nav li {
+      margin-bottom: -2px;
+    }
+    
+    .tab-nav button {
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border: none;
+      background: none;
+      color: #6c757d;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    
+    .tab-nav button:hover {
+      color: #0d6efd;
+    }
+    
+    .tab-nav button.active {
+      color: #0d6efd;
+      border-bottom: 2px solid #0d6efd;
+    }
+    
+    /* Slide content */
+    .slide-content {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 25px;
+      border-radius: 8px;
+      min-height: 60vh;
+      max-height: 70vh;
+      overflow-y: auto;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    
+    .slide-content h1 {
+      color: #fff;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    
+    .slide-content h2 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin: 20px 0 10px;
+    }
+    
+    .slide-content p {
+      margin-bottom: 12px;
+      color: #e0e0e0;
+    }
+    
+    .slide-content ul, .slide-content ol {
+      color: #e0e0e0;
+      padding-left: 25px;
+      margin-bottom: 15px;
+    }
+    
+    .slide-content li {
+      margin-bottom: 5px;
+    }
+    
+    /* Kode styling */
+    pre[class*="language-"] {
+      margin: 15px 0 !important;
+      border-radius: 6px;
+      background: #2d2d2d !important;
+    }
+    
+    code[class*="language-"] {
+      text-shadow: none;
+      font-size: 0.9rem;
+    }
+    
+    /* Header slide */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .slide-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #0d6efd;
+      margin: 0;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #0d6efd;
+    }
+    
+    .slide-counter {
+      background: #0d6efd;
+      color: white;
+      padding: 6px 15px;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    
+    /* Navigation buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      gap: 15px;
+    }
+    
+    .nav-btn {
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border: 2px solid #0d6efd;
+      background: white;
+      color: #0d6efd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 130px;
+    }
+    
+    .nav-btn:hover:not(:disabled) {
+      background: #0d6efd;
+      color: white;
+    }
+    
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: #6c757d;
+      color: #6c757d;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .tab-nav button {
+        padding: 10px 16px;
+        font-size: 1rem;
+      }
+      
+      .slide-title {
+        font-size: 1.4rem;
+      }
+      
+      .nav-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+        min-width: 100px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+        .slide-header {
+            flex-direction: column;
+            align-items: start;
+            gap: 10px;
+        }
+      
+        .nav-buttons {
+            flex-direction: row;  /* TETAP HORIZONTAL */
+            justify-content: space-between;  /* KIRI DAN KANAN */
+        }
+        
+        .nav-btn {
+            width: auto;  /* LEBAR OTOMATIS, TIDAK FULL */
+            flex: 0 1 auto;  /* FLEX ITEM TIDAK MELEBAR */
+        }
+        }
+  </style>
+</head>
+<body>
+  <div class="container-custom">
+    <h1 class="display-5 mb-4 fw-bold text-primary">📚 Don't forget your goals!!🔥🔥</h1>
+    
+    <!-- Tab Navigation Manual -->
+    <ul class="tab-nav">
+      <li><button id="tab-tailwind" class="active">Tailwind</button></li>
+      <li><button id="tab-laravel">Laravel</button></li>
+      <li><button id="tab-laravel-react">Laravel-React</button></li>
+    </ul>
+    
+    <!-- Slide Container -->
+    <div class="slide-header">
+      <h2 id="slide-title" class="slide-title">Install Tailwind</h2>
+      <span id="slide-counter" class="slide-counter">1/12</span>
+    </div>
+    
+    <div id="slide-content" class="slide-content">
+      <!-- Konten slide akan diisi JavaScript -->
+    </div>
+    
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <button id="prev-btn" class="nav-btn">
+        <i class="bi bi-chevron-left"></i> Prev
+      </button>
+      <button id="next-btn" class="nav-btn">
+        Next <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- PrismJS -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-php.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-sql.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-css.min.js"></script>
+
+  <script>
+    // ==================== DATA SLIDE (PERSIS CATATAN) ====================
+    const slidesData = [
+      // ===== TAILWIND (12 slide) =====
+      { topic: 'tailwind', title: 'Install Tailwind', content: `
+        <p>*Install Tailwind</p>
+        <p>Buat folder nama project -> masuk ke foldernya</p>
+        <pre><code class="language-bash">npm create vite@latest . -- --template react
+npm install -D tailwindcss@3 postcss autoprefixer
+npx tailwindcss init -p</code></pre>
+      `},
+      { topic: 'tailwind', title: 'Buka tailwind.config.js', content: `
+        <p>*Buka tailwind.config.js, isi</p>
+        <pre><code class="language-javascript">content: [
+  "./index.html",
+  "./src/**/*.{js,ts,jsx,tsx}",
+]</code></pre>
+      `},
+      { topic: 'tailwind', title: 'src/index.css', content: `
+        <p>*Buke src/index.css, replace seluruh kode dengan :</p>
+        <pre><code class="language-css">@tailwind base;
+@tailwind components;
+@tailwind utilities;</code></pre>
+      `},
+      { topic: 'tailwind', title: 'Install router', content: `
+        <p>*Install router</p>
+        <pre><code class="language-bash">npm install react-router-dom</code></pre>
+      `},
+      { topic: 'tailwind', title: 'Buat folder pages & components', content: `
+        <p>*Buat 2 folder baru di dalam folder src, yaitu pages dan components</p>
+        <pre><code class="language-bash">cd src
+mkdir pages components</code></pre>
+      `},
+      { topic: 'tailwind', title: 'Navbar.jsx', content: `
+        <p>*Buat file navbar.jsx di src/components/Navbar.jsx</p>
+        <pre><code class="language-jsx">import { Link } from 'react-router-dom';
+
+const Navbar = () => {
+  return (
+    &lt;nav className="bg-blue-600 p-4"&gt;
+      &lt;div className="container mx-auto flex gap-6"&gt;
+        &lt;Link to="/" className="text-white hover:text-gray-200"&gt;
+          Home
+        &lt;/Link&gt;
+        &lt;Link to="/flexbox" className="text-white hover:text-gray-200"&gt;
+          Flexbox
+        &lt;/Link&gt;
+        &lt;Link to="/form" className="text-white hover:text-gray-200"&gt;
+          Form
+        &lt;/Link&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  );
+};
+
+export default Navbar;</code></pre>
+      `},
+      { topic: 'tailwind', title: 'Home.jsx', content: `
+        <p>*Buat file Home.jsx di src/pages/Home.jsx</p>
+        <pre><code class="language-jsx">const Home = () => {
+  return (
+    &lt;div className="container mx-auto p-4"&gt;
+      &lt;h1 className="text-2xl font-bold mb-4"&gt;Halaman Home - Grid&lt;/h1&gt;
+      
+      {/* Grid dengan 3 kolom */}
+      &lt;div className="grid grid-cols-3 gap-4"&gt;
+        {/* Item 1 - colspan 2 */}
+        &lt;div className="bg-red-200 p-4 rounded col-span-2"&gt;
+          &lt;h2 className="font-bold"&gt;Featured (col-span-2)&lt;/h2&gt;
+          &lt;p&gt;Ini konten utama yang memenuhi 2 kolom.&lt;/p&gt;
+        &lt;/div&gt;
+        
+        {/* Item 2 */}
+        &lt;div className="bg-blue-200 p-4 rounded"&gt;
+          &lt;h2 className="font-bold"&gt;Sidebar&lt;/h2&gt;
+          &lt;p&gt;Ini sidebar.&lt;/p&gt;
+        &lt;/div&gt;
+        
+        {/* Item 3 - rowspan 2 */}
+        &lt;div className="bg-green-200 p-4 rounded row-span-2"&gt;
+          &lt;h2 className="font-bold"&gt;Konten Panjang (row-span-2)&lt;/h2&gt;
+          &lt;p&gt;Ini konten yang memenuhi 2 baris.&lt;/p&gt;
+          &lt;ul className="list-disc ml-4 mt-2"&gt;
+            &lt;li&gt;Item 1&lt;/li&gt;
+            &lt;li&gt;Item 2&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        
+        {/* Item 4 */}
+        &lt;div className="bg-yellow-200 p-4 rounded"&gt;
+          &lt;h2 className="font-bold"&gt;Konten 1&lt;/h2&gt;
+          &lt;p&gt;Grid item biasa.&lt;/p&gt;
+        &lt;/div&gt;
+        
+        {/* Item 5 - colspan 2 */}
+        &lt;div className="bg-purple-200 p-4 rounded col-span-2"&gt;
+          &lt;h2 className="font-bold"&gt;Footer (col-span-2)&lt;/h2&gt;
+          &lt;p&gt;Ini footer yang memenuhi 2 kolom.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Home;</code></pre>
+      `},
+      { topic: 'tailwind', title: 'Flexbox.jsx', content: `
+        <p>Buat file flexbox di src/pages/Flexbox.jsx</p>
+        <pre><code class="language-jsx">const Flexbox = () => {
+  return (
+    &lt;div className="container mx-auto p-4"&gt;
+      &lt;h1 className="text-2xl font-bold mb-4"&gt;Halaman Flexbox&lt;/h1&gt;
+      
+      {/* Flexbox row dengan flex-1 */}
+      &lt;div className="flex gap-4 mb-6"&gt;
+        &lt;div className="bg-indigo-200 p-4 rounded flex-1"&gt;Item 1 (flex-1)&lt;/div&gt;
+        &lt;div className="bg-indigo-300 p-4 rounded flex-1"&gt;Item 2 (flex-1)&lt;/div&gt;
+        &lt;div className="bg-indigo-400 p-4 rounded flex-1"&gt;Item 3 (flex-1)&lt;/div&gt;
+      &lt;/div&gt;
+      
+      {/* Flexbox dengan justify-center */}
+      &lt;div className="flex justify-center gap-4 mb-6 bg-gray-100 p-4 rounded"&gt;
+        &lt;div className="bg-pink-200 p-3 rounded"&gt;Center 1&lt;/div&gt;
+        &lt;div className="bg-pink-300 p-3 rounded"&gt;Center 2&lt;/div&gt;
+        &lt;div className="bg-pink-400 p-3 rounded"&gt;Center 3&lt;/div&gt;
+      &lt;/div&gt;
+      
+      {/* Flexbox dengan justify-between */}
+      &lt;div className="flex justify-between gap-4 mb-6 bg-gray-100 p-4 rounded"&gt;
+        &lt;div className="bg-green-200 p-3 rounded"&gt;Kiri&lt;/div&gt;
+        &lt;div className="bg-green-300 p-3 rounded"&gt;Tengah&lt;/div&gt;
+        &lt;div className="bg-green-400 p-3 rounded"&gt;Kanan&lt;/div&gt;
+      &lt;/div&gt;
+      
+      {/* Flexbox column */}
+      &lt;div className="flex flex-col gap-4 bg-gray-100 p-4 rounded"&gt;
+        &lt;div className="bg-yellow-200 p-3 rounded"&gt;Column 1&lt;/div&gt;
+        &lt;div className="bg-yellow-300 p-3 rounded"&gt;Column 2&lt;/div&gt;
+        &lt;div className="bg-yellow-400 p-3 rounded"&gt;Column 3&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Flexbox;</code></pre>
+      `},
+      { topic: 'tailwind', title: 'Form.jsx', content: `
+        <p>*Buat file Form di src/pages/Form.jsx</p>
+        <pre><code class="language-jsx">import { useState } from 'react';
+
+const Form = () => {
+  const [judul, setJudul] = useState('');
+  const [deskripsi, setDeskripsi] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert(\`Judul: \${judul}\nDeskripsi: \${deskripsi}\`);
+  };
+
+  return (
+    &lt;div className="container mx-auto p-4 max-w-md"&gt;
+      &lt;h1 className="text-2xl font-bold mb-4"&gt;Halaman Form&lt;/h1&gt;
+      
+      &lt;form onSubmit={handleSubmit} className="bg-white shadow-md rounded p-6"&gt;
+        &lt;div className="mb-4"&gt;
+          &lt;label className="block mb-2 font-medium"&gt;Judul&lt;/label&gt;
+          &lt;input
+            type="text"
+            value={judul}
+            onChange={(e) => setJudul(e.target.value)}
+            className="w-full border p-2 rounded"
+            required
+          /&gt;
+        &lt;/div&gt;
+        
+        &lt;div className="mb-4"&gt;
+          &lt;label className="block mb-2 font-medium"&gt;Deskripsi&lt;/label&gt;
+          &lt;textarea
+            value={deskripsi}
+            onChange={(e) => setDeskripsi(e.target.value)}
+            className="w-full border p-2 rounded"
+            rows="4"
+            required
+          /&gt;
+        &lt;/div&gt;
+        
+        &lt;button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded"&gt;
+          Submit
+        &lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Form;</code></pre>
+      `},
+      { topic: 'tailwind', title: 'App.jsx', content: `
+        <p>Edit file app.jsx di src/App.jsx</p>
+        <pre><code class="language-jsx">import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Flexbox from './pages/Flexbox';
+import Form from './pages/Form';
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;div className="min-h-screen bg-gray-50"&gt;
+        &lt;Navbar /&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+          &lt;Route path="/flexbox" element={&lt;Flexbox /&gt;} /&gt;
+          &lt;Route path="/form" element={&lt;Form /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/div&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+
+export default App;</code></pre>
+      `},
+      { topic: 'tailwind', title: 'main.jsx', content: `
+        <p>*Edit file main.jsx di src/main.jsx</p>
+        <pre><code class="language-jsx">import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;,
+)</code></pre>
+      `},
+      { topic: 'tailwind', title: 'Running', content: `
+        <p>*Running</p>
+        <pre><code class="language-bash">npm install
+npm run dev</code></pre>
+      `},
+      
+      // ===== LARAVEL (15 slide) =====
+      { topic: 'laravel', title: 'Install Laravel', content: `
+        <p>*Install laravel</p>
+        <pre><code class="language-bash">composer create-project laravel/laravel:^10.0 nama_project
+cd nama_project</code></pre>
+      `},
+      { topic: 'laravel', title: 'Edit .env', content: `
+        <p>*Buka env</p>
+        <pre><code class="language-bash">DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_laravel  &lt;-- ganti jadi nama database
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+      `},
+      { topic: 'laravel', title: 'Buat Database', content: `
+        <p>*Buat Database</p>
+        <pre><code class="language-sql">CREATE DATABASE db_laravel;</code></pre>
+      `},
+      { topic: 'laravel', title: 'Buat model, migration & controller', content: `
+        <p>*Buat model, migration & controller sekaligus</p>
+        <pre><code class="language-bash">php artisan make:model Person -m -c</code></pre>
+      `},
+      { topic: 'laravel', title: 'Migration create_people_table', content: `
+        <p>*Buka file migration di database/migrations/[timestamp]_create_people_table.php:</p>
+        <pre><code class="language-php">public function up(): void
+{
+    Schema::create('people', function (Blueprint $table) {
+        $table->id();
+        $table->string('nama'); // Field untuk nama
+        $table->integer('umur'); // Field untuk umur (integer)
+        $table->timestamps(); // created_at dan updated_at
+    });
+}</code></pre>
+      `},
+      { topic: 'laravel', title: 'Jalankan migrasi', content: `
+        <p>*Jalankan migrasi</p>
+        <pre><code class="language-bash">php artisan migrate</code></pre>
+      `},
+      { topic: 'laravel', title: 'Model Person.php', content: `
+        <p>*Buka file app/Models/Person.php:</p>
+        <pre><code class="language-php">class Person extends Model
+{
+    use HasFactory;
+
+    // Nama tabel (opsional, karena Laravel otomatis pakai plural)
+    protected $table = 'people';
+    
+    // Field yang boleh diisi (mass assignment)
+    protected $fillable = ['nama', 'umur'];
+}</code></pre>
+      `},
+      { topic: 'laravel', title: 'PersonController.php (bagian 1)', content: `
+        <p>*Buka file app/Http/Controllers/PersonController.php:</p>
+        <pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Person;
+use Illuminate\Http\Request;
+
+class PersonController extends Controller
+{
+    /**
+     * Menampilkan semua data (READ)
+     */
+    public function index()
+    {
+        // Ambil semua data dari tabel people
+        $people = Person::all();
+        
+        // Tampilkan view index dengan mengirim data
+        return view('people.index', compact('people'));
+    }
+
+    /**
+     * Menampilkan form tambah data
+     */
+    public function create()
+    {
+        return view('people.create');
+    }</code></pre>
+      `},
+      { topic: 'laravel', title: 'PersonController.php (bagian 2)', content: `
+        <pre><code class="language-php">    /**
+     * Menyimpan data baru ke database (CREATE)
+     */
+    public function store(Request $request)
+    {
+        // Validasi input
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'umur' => 'required|integer|min:1|max:150',
+        ]);
+
+        // Simpan data ke database
+        Person::create([
+            'nama' => $request->nama,
+            'umur' => $request->umur,
+        ]);
+
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('people.index')->with('success', 'Data berhasil ditambahkan!');
+    }
+
+    /**
+     * Menampilkan detail data (optional - bisa diabaikan)
+     */
+    public function show(Person $person)
+    {
+        return view('people.show', compact('person'));
+    }</code></pre>
+      `},
+      { topic: 'laravel', title: 'PersonController.php (bagian 3)', content: `
+        <pre><code class="language-php">    /**
+     * Menampilkan form edit data
+     */
+    public function edit(Person $person)
+    {
+        return view('people.edit', compact('person'));
+    }
+
+    /**
+     * Mengupdate data di database (UPDATE)
+     */
+    public function update(Request $request, Person $person)
+    {
+        // Validasi input
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'umur' => 'required|integer|min:1|max:150',
+        ]);
+
+        // Update data
+        $person->update([
+            'nama' => $request->nama,
+            'umur' => $request->umur,
+        ]);
+
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('people.index')->with('success', 'Data berhasil diupdate!');
+    }
+
+    /**
+     * Menghapus data dari database (DELETE)
+     */
+    public function destroy(Person $person)
+    {
+        // Hapus data
+        $person->delete();
+
+        // Redirect ke halaman index dengan pesan sukses
+        return redirect()->route('people.index')->with('success', 'Data berhasil dihapus!');
+    }
+}</code></pre>
+      `},
+      { topic: 'laravel', title: 'index.blade.php', content: `
+        <p>*Buat file resources/views/people/index.blade.php</p>
+        <pre><code class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;CRUD Sederhana - Data Orang&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Data Orang&lt;/h1&gt;
+    
+    &lt;!-- Tampilkan pesan sukses --&gt;
+    &lt;?php if(session('success')): ?&gt;
+        &lt;div style="color: green; margin-bottom: 10px;"&gt;
+            &lt;?php echo session('success'); ?&gt;
+        &lt;/div&gt;
+    &lt;?php endif; ?&gt;
+    
+    &lt;!-- Tombol tambah data --&gt;
+    &lt;a href="&lt;?php echo route('people.create'); ?&gt;"&gt;
+        &lt;button type="button"&gt;Tambah Data&lt;/button&gt;
+    &lt;/a&gt;
+    
+    &lt;br&gt;&lt;br&gt;
+    
+    &lt;!-- Tabel data --&gt;
+    &lt;table border="1" cellpadding="10" cellspacing="0"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;No&lt;/th&gt;
+                &lt;th&gt;Nama&lt;/th&gt;
+                &lt;th&gt;Umur&lt;/th&gt;
+                &lt;th&gt;Aksi&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;?php $no = 1; ?&gt;
+            &lt;?php foreach($people as $person): ?&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;?php echo $no++; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;?php echo $person->nama; ?&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;?php echo $person->umur; ?&gt; tahun&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;!-- Tombol Edit --&gt;
+                    &lt;a href="&lt;?php echo route('people.edit', $person->id); ?&gt;"&gt;
+                        &lt;button type="button"&gt;Edit&lt;/button&gt;
+                    &lt;/a&gt;
+                    
+                    &lt;!-- Form Hapus (pakai POST karena method DELETE) --&gt;
+                    &lt;form action="&lt;?php echo route('people.destroy', $person->id); ?&gt;" method="POST" style="display: inline;"&gt;
+                        &lt;input type="hidden" name="_token" value="&lt;?php echo csrf_token(); ?&gt;"&gt;
+                        &lt;input type="hidden" name="_method" value="DELETE"&gt;
+                        &lt;button type="submit" onclick="return confirm('Yakin ingin menghapus?')"&gt;Hapus&lt;/button&gt;
+                    &lt;/form&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;?php endforeach; ?&gt;
+            
+            &lt;!-- Jika data kosong --&gt;
+            &lt;?php if(count($people) == 0): ?&gt;
+            &lt;tr&gt;
+                &lt;td colspan="4" align="center"&gt;Belum ada data&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;?php endif; ?&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      `},
+      { topic: 'laravel', title: 'create.blade.php', content: `
+        <p>*Buat file resources/views/people/create.blade.php</p>
+        <pre><code class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Tambah Data Orang&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Tambah Data Orang&lt;/h1&gt;
+    
+    &lt;!-- Link kembali ke index --&gt;
+    &lt;a href="&lt;?php echo route('people.index'); ?&gt;"&gt;← Kembali&lt;/a&gt;
+    
+    &lt;br&gt;&lt;br&gt;
+    
+    &lt;!-- Form tambah data --&gt;
+    &lt;form action="&lt;?php echo route('people.store'); ?&gt;" method="POST"&gt;
+        &lt;!-- Token CSRF untuk keamanan --&gt;
+        &lt;input type="hidden" name="_token" value="&lt;?php echo csrf_token(); ?&gt;"&gt;
+        
+        &lt;div&gt;
+            &lt;label for="nama"&gt;Nama:&lt;/label&gt;&lt;br&gt;
+            &lt;input type="text" id="nama" name="nama" required&gt;
+        &lt;/div&gt;
+        
+        &lt;br&gt;
+        
+        &lt;div&gt;
+            &lt;label for="umur"&gt;Umur:&lt;/label&gt;&lt;br&gt;
+            &lt;input type="number" id="umur" name="umur" min="1" max="150" required&gt;
+        &lt;/div&gt;
+        
+        &lt;br&gt;
+        
+        &lt;div&gt;
+            &lt;button type="submit"&gt;Simpan&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      `},
+      { topic: 'laravel', title: 'edit.blade.php', content: `
+        <p>*Buat file resources/views/people/edit.blade.php:</p>
+        <pre><code class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Edit Data Orang&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Edit Data Orang&lt;/h1&gt;
+    
+    &lt;!-- Link kembali ke index --&gt;
+    &lt;a href="&lt;?php echo route('people.index'); ?&gt;"&gt;← Kembali&lt;/a&gt;
+    
+    &lt;br&gt;&lt;br&gt;
+    
+    &lt;!-- Form edit data --&gt;
+    &lt;form action="&lt;?php echo route('people.update', $person->id); ?&gt;" method="POST"&gt;
+        &lt;!-- Token CSRF untuk keamanan --&gt;
+        &lt;input type="hidden" name="_token" value="&lt;?php echo csrf_token(); ?&gt;"&gt;
+        
+        &lt;!-- Spoofing method PUT karena HTML form cuma support GET dan POST --&gt;
+        &lt;input type="hidden" name="_method" value="PUT"&gt;
+        
+        &lt;div&gt;
+            &lt;label for="nama"&gt;Nama:&lt;/label&gt;&lt;br&gt;
+            &lt;input type="text" id="nama" name="nama" value="&lt;?php echo $person->nama; ?&gt;" required&gt;
+        &lt;/div&gt;
+        
+        &lt;br&gt;
+        
+        &lt;div&gt;
+            &lt;label for="umur"&gt;Umur:&lt;/label&gt;&lt;br&gt;
+            &lt;input type="number" id="umur" name="umur" min="1" max="150" value="&lt;?php echo $person->umur; ?&gt;" required&gt;
+        &lt;/div&gt;
+        
+        &lt;br&gt;
+        
+        &lt;div&gt;
+            &lt;button type="submit"&gt;Update&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      `},
+      { topic: 'laravel', title: 'routes/web.php', content: `
+        <p>Buka file routes/web.php: letakkan kode ini di baris awal</p>
+        <pre><code class="language-php">&lt;?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PersonController;
+
+// Route untuk halaman utama (opsional, redirect ke people)
+Route::get('/', function () {
+    return redirect()->route('people.index');
+});
+
+// Route resource untuk Person (otomatis buat semua route CRUD)
+Route::resource('people', PersonController::class);</code></pre>
+      `},
+      { topic: 'laravel', title: 'Jalankan server', content: `
+        <p>*Jalankan server</p>
+        <pre><code class="language-bash">php artisan serve</code></pre>
+      `},
+      
+      // ===== LARAVEL-REACT (21 slide) =====
+      { topic: 'laravel-react', title: 'Install Laravel 10', content: `
+        <p>*Install Laravel 10</p>
+        <pre><code class="language-bash">composer create-project laravel/laravel:^10.0 laravel-react
+cd laravel-react-crud</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Install Tailwind', content: `
+        <p>*Install Tailwind</p>
+        <pre><code class="language-bash">npm install -D tailwindcss@3 postcss autoprefixer
+npx tailwindcss init -p</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Update tailwind.config.js', content: `
+        <p>*Update tailwind.config.js:</p>
+        <pre><code class="language-javascript">export default {
+  content: [
+    "./resources/**/*.blade.php",
+    "./resources/**/*.js",
+    "./resources/**/*.jsx",
+  ],</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Isi resources/css/app.css', content: `
+        <p>*Isi resources/css/app.css</p>
+        <pre><code class="language-css">@tailwind base;
+@tailwind components;
+@tailwind utilities;</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Install React', content: `
+        <p>*Install React</p>
+        <pre><code class="language-bash">npm install react react-dom
+npm install @vitejs/plugin-react</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Update vite.config.js', content: `
+        <p>Update vite.config.js: tambahkan import react dari '@vitejs/plugin-react'; pada line ke-3/import paling bawah ganti jadi app.jsx pada input</p>
+        <pre><code class="language-javascript">import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+    plugins: [
+        react(),
+        laravel({
+            input: ['resources/js/app.jsx'],
+            refresh: true,
+        }),
+    ],
+});</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Buat db dan migration', content: `
+        <p>*Buat db dan migration</p>
+        <pre><code class="language-bash">php artisan make:migration create_items_table</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Migration create_items_table', content: `
+        <p>*Buka file database-> migrations -> create_items_table</p>
+        <pre><code class="language-php">Schema::create('items', function (Blueprint $table) {
+    $table->id();
+    $table->string('nama');
+    $table->timestamps();
+});</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Jalankan migrate', content: `
+        <p>*Jalankan :</p>
+        <pre><code class="language-bash">php artisan migrate</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Buat model Item', content: `
+        <p>*Buat model</p>
+        <pre><code class="language-bash">php artisan make:model Item</code></pre>
+        <p>*Update app/Models/Item.php: tambahkan protected $fillable = ['nama']; tepat di bawah use HasFactory;</p>
+        <pre><code class="language-php">class Item extends Model
+{
+    use HasFactory;
+    protected $fillable = ['nama'];
+}</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Buat request ItemRequest', content: `
+        <p>*Buat request untuk validasi</p>
+        <pre><code class="language-bash">php artisan make:request ItemRequest</code></pre>
+        <p>*Update app/Http/Requests/ItemRequest.php: Ubah public function authorize dari false ke true. Isi validasi di function rules (di dalam return) 'nama' => 'required'</p>
+        <pre><code class="language-php">public function authorize(): bool
+{
+    return true;
+}
+
+public function rules(): array
+{
+    return [
+        'nama' => 'required'
+    ];
+}</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Buat ItemController (bagian 1)', content: `
+        <p>*Buat Controller</p>
+        <pre><code class="language-bash">php artisan make:controller ItemController --api</code></pre>
+        <p>*Update app/Http/Controllers/ItemController.php:</p>
+        <pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Item;
+use App\Http\Requests\ItemRequest;
+use Illuminate\Http\Request;
+
+class ItemController extends Controller
+{
+    public function index()
+    {
+        return response()->json(Item::all());
+    }</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'ItemController (bagian 2)', content: `
+        <pre><code class="language-php">    public function store(ItemRequest $request)
+    {
+        $item = Item::create($request->validated());
+        return response()->json($item);
+    }
+
+    public function update(ItemRequest $request, Item $item)
+    {
+        $item->update($request->validated());
+        return response()->json($item);
+    }
+
+    public function destroy(Item $item)
+    {
+        $item->delete();
+        return response()->json(['message' => 'Deleted']);
+    }
+}</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'routes/api.php', content: `
+        <p>*Update routes/api.php, tambahkan ini:</p>
+        <pre><code class="language-php">use App\Http\Controllers\ItemController;
+
+Route::apiResource('items', ItemController::class);</code></pre>
+        <p>Auth Sanctum hapus aja</p>
+      `},
+      { topic: 'laravel-react', title: 'routes/web.php', content: `
+        <p>*Update web.php, ganti route jadi</p>
+        <pre><code class="language-php">Route::get('/', function () {
+    return view('app');
+});</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'app.blade.php', content: `
+        <p>*Buat file resources/views/app.blade.php panggil ini di bawah tittle</p>
+        <pre><code class="language-php">@viteReactRefresh
+@vite(['resources/css/app.css', 'resources/js/app.jsx'])</code></pre>
+        <p>dan &lt;div id="app"&gt;&lt;/div&gt; di dalam body</p>
+        <pre><code class="language-php">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Laravel React&lt;/title&gt;
+    @viteReactRefresh
+    @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id="app"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Struktur folder js', content: `
+        <p>*Buat folder struktur berikut di resources/js:</p>
+        <pre><code>resources/js/
+├── components/
+│   ├── ItemForm.jsx
+│   └── ItemList.jsx
+├── pages/
+│   └── HomePage.jsx
+├── services/
+│   └── api.js
+└── app.jsx</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'services/api.js', content: `
+        <p>*Buka resources/js/services/api.js</p>
+        <pre><code class="language-javascript">const API_URL = '/api/items';
+
+export const getItems = async () => {
+    const response = await fetch(API_URL);
+    return response.json();
+};
+
+export const createItem = async (data) => {
+    const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
+        },
+        body: JSON.stringify(data)
+    });
+    return response.json();
+};
+
+export const updateItem = async (id, data) => {
+    const response = await fetch(\`\${API_URL}/\${id}\`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
+        },
+        body: JSON.stringify(data)
+    });
+    return response.json();
+};
+
+export const deleteItem = async (id) => {
+    const response = await fetch(\`\${API_URL}/\${id}\`, {
+        method: 'DELETE',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
+        }
+    });
+    return response.json();
+};</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'components/ItemForm.jsx', content: `
+        <p>*resources/js/components/ItemForm.jsx:</p>
+        <pre><code class="language-jsx">import React, { useState } from 'react';
+
+const ItemForm = ({ onSubmit, initialData = { nama: '' } }) => {
+    const [nama, setNama] = useState(initialData.nama);
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        onSubmit({ nama });
+        setNama('');
+    };
+
+    return (
+        &lt;form onSubmit={handleSubmit} className="mb-8"&gt;
+            &lt;div className="flex gap-4"&gt;
+                &lt;input
+                    type="text"
+                    value={nama}
+                    onChange={(e) => setNama(e.target.value)}
+                    placeholder="Masukkan nama"
+                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                /&gt;
+                &lt;button
+                    type="submit"
+                    className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:outline-none"
+                &gt;
+                    {initialData.id ? 'Update' : 'Tambah'}
+                &lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    );
+};
+
+export default ItemForm;</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'components/ItemList.jsx', content: `
+        <p>*resources/js/components/ItemList.jsx</p>
+        <pre><code class="language-jsx">import React from 'react';
+
+const ItemList = ({ items, onEdit, onDelete }) => {
+    return (
+        &lt;div className="bg-white rounded-lg shadow"&gt;
+            {items.length === 0 ? (
+                &lt;p className="text-center text-gray-500 py-8"&gt;Belum ada data&lt;/p&gt;
+            ) : (
+                &lt;ul className="divide-y divide-gray-200"&gt;
+                    {items.map((item) => (
+                        &lt;li key={item.id} className="px-6 py-4 flex items-center justify-between"&gt;
+                            &lt;span className="text-gray-800"&gt;{item.nama}&lt;/span&gt;
+                            &lt;div className="space-x-2"&gt;
+                                &lt;button
+                                    onClick={() => onEdit(item)}
+                                    className="px-3 py-1 text-sm bg-yellow-500 text-white rounded hover:bg-yellow-600 focus:outline-none"
+                                &gt;
+                                    Edit
+                                &lt;/button&gt;
+                                &lt;button
+                                    onClick={() => onDelete(item.id)}
+                                    className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600 focus:outline-none"
+                                &gt;
+                                    Hapus
+                                &lt;/button&gt;
+                            &lt;/div&gt;
+                        &lt;/li&gt;
+                    ))}
+                &lt;/ul&gt;
+            )}
+        &lt;/div&gt;
+    );
+};
+
+export default ItemList;</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'pages/HomePage.jsx (bagian 1)', content: `
+        <p>*resources/js/pages/HomePage.jsx:</p>
+        <pre><code class="language-jsx">import React, { useState, useEffect } from 'react';
+import ItemForm from '../components/ItemForm';
+import ItemList from '../components/ItemList';
+import { getItems, createItem, updateItem, deleteItem } from '../services/api';
+
+const HomePage = () => {
+    const [items, setItems] = useState([]);
+    const [editingItem, setEditingItem] = useState(null);
+
+    useEffect(() => {
+        loadItems();
+    }, []);
+
+    const loadItems = async () => {
+        const data = await getItems();
+        setItems(data);
+    };</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'pages/HomePage.jsx (bagian 2)', content: `
+        <pre><code class="language-jsx">    const handleSubmit = async (data) => {
+        if (editingItem) {
+            await updateItem(editingItem.id, data);
+            setEditingItem(null);
+        } else {
+            await createItem(data);
+        }
+        loadItems();
+    };
+
+    const handleEdit = (item) => {
+        setEditingItem(item);
+    };
+
+    const handleDelete = async (id) => {
+        await deleteItem(id);
+        loadItems();
+    };
+
+    const cancelEdit = () => {
+        setEditingItem(null);
+    };</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'pages/HomePage.jsx (bagian 3)', content: `
+        <pre><code class="language-jsx">    return (
+        &lt;div className="min-h-screen bg-gray-100 py-12"&gt;
+            &lt;div className="max-w-3xl mx-auto px-4"&gt;
+                &lt;h1 className="text-3xl font-bold text-gray-800 mb-8 text-center"&gt;
+                    CRUD Sederhana
+                &lt;/h1&gt;
+                
+                &lt;div className="bg-white rounded-lg shadow-lg p-6 mb-8"&gt;
+                    &lt;h2 className="text-xl font-semibold text-gray-700 mb-4"&gt;
+                        {editingItem ? 'Edit Item' : 'Tambah Item Baru'}
+                    &lt;/h2&gt;
+                    &lt;ItemForm 
+                        onSubmit={handleSubmit} 
+                        initialData={editingItem || {}} 
+                    /&gt;
+                    {editingItem && (
+                        &lt;button
+                            onClick={cancelEdit}
+                            className="mt-2 text-sm text-gray-500 hover:text-gray-700"
+                        &gt;
+                            Batal edit
+                        &lt;/button&gt;
+                    )}
+                &lt;/div&gt;
+
+                &lt;div className="bg-white rounded-lg shadow-lg p-6"&gt;
+                    &lt;h2 className="text-xl font-semibold text-gray-700 mb-4"&gt;
+                        Daftar Items
+                    &lt;/h2&gt;
+                    &lt;ItemList 
+                        items={items}
+                        onEdit={handleEdit}
+                        onDelete={handleDelete}
+                    /&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    );
+};
+
+export default HomePage;</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'app.jsx', content: `
+        <p>*resources/js/app.jsx:</p>
+        <pre><code class="language-jsx">import React from 'react';
+import { createRoot } from 'react-dom/client';
+import HomePage from './pages/HomePage';
+
+const App = () => {
+    return &lt;HomePage /&gt;;
+};
+
+createRoot(document.getElementById('app')).render(&lt;App /&gt;);</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Update app.blade.php csrf', content: `
+        <p>*Update resources/views/app.blade.php: tambahin &lt;meta name="csrf-token" content="{{ csrf_token() }}"&gt; di bawah viewport</p>
+        <pre><code class="language-php">&lt;meta name="csrf-token" content="{{ csrf_token() }}"&gt;</code></pre>
+      `},
+      { topic: 'laravel-react', title: 'Ganti nama vite.config.js', content: `
+        <p>*Ganti nama vite.config.js jadi vite.config.mjs</p>
+      `},
+      { topic: 'laravel-react', title: 'Running', content: `
+        <p>*Running</p>
+        <pre><code class="language-bash">npm run dev
+php artisan serve</code></pre>
+      `},
+    ];
+
+    // ==================== STATE ====================
+    let currentTopic = 'tailwind';
+    let currentIndex = 0;
+
+    // Hitung jumlah slide per topic
+    const topicSlides = {
+      tailwind: slidesData.filter(s => s.topic === 'tailwind'),
+      laravel: slidesData.filter(s => s.topic === 'laravel'),
+      'laravel-react': slidesData.filter(s => s.topic === 'laravel-react')
+    };
+
+    // ==================== DOM ELEMENTS ====================
+    const titleEl = document.getElementById('slide-title');
+    const contentEl = document.getElementById('slide-content');
+    const counterEl = document.getElementById('slide-counter');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    
+    const tabTailwind = document.getElementById('tab-tailwind');
+    const tabLaravel = document.getElementById('tab-laravel');
+    const tabLaravelReact = document.getElementById('tab-laravel-react');
+
+    // ==================== FUNCTIONS ====================
+    function renderSlide() {
+      const slides = topicSlides[currentTopic];
+      if (!slides || slides.length === 0) return;
+      
+      const slide = slides[currentIndex];
+      titleEl.textContent = slide.title;
+      contentEl.innerHTML = slide.content;
+      counterEl.textContent = `${currentIndex + 1}/${slides.length}`;
+      
+      // Update button states
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+      
+      // Highlight kode
+      Prism.highlightAll();
+    }
+
+    function switchTopic(topic) {
+      currentTopic = topic;
+      currentIndex = 0;
+      
+      // Update active tab
+      tabTailwind.classList.remove('active');
+      tabLaravel.classList.remove('active');
+      tabLaravelReact.classList.remove('active');
+      
+      if (topic === 'tailwind') tabTailwind.classList.add('active');
+      else if (topic === 'laravel') tabLaravel.classList.add('active');
+      else if (topic === 'laravel-react') tabLaravelReact.classList.add('active');
+      
+      renderSlide();
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderSlide();
+      }
+    }
+
+    function nextSlide() {
+      const slides = topicSlides[currentTopic];
+      if (currentIndex < slides.length - 1) {
+        currentIndex++;
+        renderSlide();
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    tabTailwind.addEventListener('click', () => switchTopic('tailwind'));
+    tabLaravel.addEventListener('click', () => switchTopic('laravel'));
+    tabLaravelReact.addEventListener('click', () => switchTopic('laravel-react'));
+    
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // ==================== INIT ====================
+    switchTopic('tailwind');
+  </script>
+</body>
+</html>
